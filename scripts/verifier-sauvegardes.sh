@@ -47,7 +47,7 @@ awk -F '\t' -v environnement="$environnement" '
             }
         }
         printf "%s : %d/%d sauvegardes OK (%s)\n",
-            succes == nombre ? "GO" : "STOP", succes, nombre, environnement
+            (succes == nombre ? "GO" : "STOP"), succes, nombre, environnement
         exit (succes == nombre ? 0 : 1)
     }
 ' "$inventaire" "$journal"
